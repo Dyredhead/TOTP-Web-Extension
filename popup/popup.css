@@ -1,0 +1,145 @@
+/*
+  Everything below is derived from viewport units (vw/vh).
+  - Tweak --scale to uniformly scale the whole component.
+  - --base-size picks the smaller of vw/vh so the timer stays circular.
+*/
+:root{
+  /* “smallest viewport dimension” */
+  --vmin: min(100vw, 100vh);
+  /* base size: scales with popup, but stays within bounds */
+  /* --size: clamp(140px, calc(var(--vmin) * 0.60), 260px); */
+  --size: 2.5em;
+
+  /* thickness and text tied to size */
+  /* --stroke-width: 10px; */
+  --stroke-width: 1em;
+  /* --label-size: clamp(28px, calc(var(--size) * 0.28), 64px); */
+  --label-size: calc(var(--size) * 0.37);
+  /* --gap: clamp(10px, calc(var(--size) * 0.10), 24px); */
+  --gap: calc(var(--size) * 0.10);
+
+  --track-color: rgba(255,255,255,0.15);
+  --ring-color: rgba(255,255,255,0.95);
+  --bg-color: #0b1020;
+  --text-color: rgba(255,255,255,0.95);
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+  /* background-color: #ffffff; */
+  background: radial-gradient(120vw 80vh at 50% 30%, #17204a, var(--bg-color));
+  color: var(--text-color);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  display: grid;
+  place-items: center;
+}
+
+.layout {
+  margin: 10px;
+  /* gap: var(--gap);
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap; */
+}
+
+.top {
+  margin-bottom: 10px;
+  display: flex;
+  gap: var(--gap);
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.bottom {
+  margin-top: 10px;
+  display: flex;
+  gap: var(--gap);
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.timer {
+  margin: 0px 2px;
+  width: var(--size);
+  height: var(--size);
+  position: relative;
+  display: grid;
+  place-items: center;
+  user-select: none;
+}
+
+.timer svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+
+.track {
+  fill: none;
+  stroke: var(--track-color);
+  stroke-width: var(--stroke-width);
+  stroke-linecap: round;
+}
+
+.ring {
+  fill: none;
+  stroke: var(--ring-color);
+  stroke-width: var(--stroke-width);
+  stroke-linecap: round;
+}
+
+.label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--label-size);
+  font-weight: bold;
+  /* letter-spacing: -0.02em; */
+}
+
+.sub {
+  position: absolute;
+  bottom: var(--sub-bottom);
+  width: 100%;
+  text-align: center;
+  font-size: var(--sub-size);
+  opacity: 0.7;
+}
+
+.totp_code {
+  position: relative;
+  margin: 0px 2px;
+  font-size: var(--code-size);
+  font-weight: bold;
+  letter-spacing: 0.05em;
+}
+
+.copy {
+  margin: 0px 5px;
+  color: white;
+  background-color: rgba(255, 255, 255, 0);
+  border-color: white;
+  /* padding: 10px 5px; */
+  border-radius: 25%;
+  justify-content: center;
+  justify-items: center;
+}
+
+.icon{
+  fill: white;
+  position: relative;
+  height: 1.7em;
+  margin: .1em;
+}
+
+.secret_key {
+  width: 80%;
+  font-size: medium;
+  text-align: center; 
+}

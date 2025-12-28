@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>30s Unix-Synced Timer</title>
+        <link rel="stylesheet" href="popup.css" />
+    </head>
+    <body>
+        <div class="layout">
+            <div class="top">
+                <div class="timer" aria-label="30 second timer">
+                    <svg viewBox="0 0 120 120" role="img" aria-hidden="true">
+                        <!-- track -->
+                        <circle cx="60" cy="60" r="46" class="track" />
+                        <!-- progress ring -->
+                        <circle id="ring" cx="60" cy="60" r="46" class="ring" />
+                    </svg>
+
+                    <div class="label" id="label"></div>
+                </div>
+                <p class="totp_code" id="totp_code"></p>
+                <button class="copy" id="copy">
+                    <img id="copy_icon" class="icon" src="./assets/copy.svg" />
+                </button>
+            </div>
+            <div class="bottom">
+                <input
+                    class="secret_key"
+                    id="secret_key"
+                    minlength="16"
+                    maxlength="16"
+                    required
+                />
+            </div>
+        </div>
+        <script type="module" src="popup.js" defer></script>
+    </body>
+</html>

@@ -1,0 +1,17 @@
+{
+    "manifest_version": 2,
+    "name": "TOTP",
+    "version": "1.0",
+
+    "description": "Holds a commonly used TOTP for quick access",
+
+    "icons": {
+        "48": "icons/border-48.png"
+    },
+
+    "browser_action": {
+        "default_popup": "popup/popup.html"
+    },
+
+    "permissions": ["storage"]
+}
